@@ -28,7 +28,9 @@
   color-scheme: light;
 }
 *, *::before, *::after { box-sizing: border-box }
-html { scroll-behavior: smooth; scroll-padding-top: 84px; background: var(--bg) }
+html { scroll-behavior: smooth; scroll-padding-top: 84px; background: var(--bg); -webkit-text-size-adjust: 100%; text-size-adjust: 100% }
+img, video, svg, canvas, iframe { max-width: 100% }
+h1, h2, h3, h4, p, li, dd, dt, td, th, a, button, label { overflow-wrap: break-word }
 body { margin: 0; background: var(--bg); color: var(--text); font: 400 17px/1.6 var(--font); -webkit-font-smoothing: antialiased; letter-spacing: -.005em }
 img, video, svg { max-width: 100%; display: block }
 h1, h2, h3 { margin: 0; color: var(--ink); font-weight: 800; text-wrap: balance }
@@ -40,7 +42,7 @@ a { color: inherit }
 :focus-visible { outline: 3px solid rgba(35,80,255,.45); outline-offset: 3px; border-radius: 6px }
 .grad { background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent }
 .wrap { max-width: 1240px; margin: 0 auto; padding-left: max(20px, env(safe-area-inset-left, 0px)); padding-right: max(20px, env(safe-area-inset-right, 0px)) }
-.eyebrow { display: inline-flex; align-items: center; gap: 8px; font: 700 13px/1 var(--font); color: var(--cobalt); background: #eef2ff; padding: 8px 12px; border-radius: 999px }
+.eyebrow { display: inline-flex; align-items: center; gap: 8px; max-width: 100%; text-align: left; font: 700 13px/1.35 var(--font); color: var(--cobalt); background: #eef2ff; padding: 8px 12px; border-radius: 999px }
 .lede { font-size: 1.18rem; color: var(--text) }
 .center { text-align: center }
 
@@ -269,6 +271,7 @@ section.tint { background: var(--soft) }
 .vbar svg { width: 18px; height: 18px }
 @media (max-width: 640px) { .float-cta { left: 16px; right: 16px; bottom: 14px; justify-content: center } .vplay span { width: 68px; height: 68px } .vplay svg { width: 30px; height: 30px } .vplay small { display: none } .ctastrip { padding: 20px } .vend { gap: 2px; padding: 12px } .vend b { font-size: 1.05rem } .vend .cta { margin-top: 10px; gap: 8px } .vend .cta .btn { padding: 10px 14px; font-size: 13.5px } .vplay b { font-size: 1.1rem } }
 
+.eyebrow b { white-space: nowrap }
 .eyebrow .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--green); box-shadow: 0 0 0 3px rgba(18,164,107,.2); animation: blink 1.6s ease-in-out infinite }
 @keyframes blink { 50% { opacity: .35 } }
 .btn svg { flex: none }
@@ -363,7 +366,7 @@ footer a { color: var(--ink) }
 
 <header class="hero" id="top"><div class="wrap">
   <div class="center">
-    <span class="eyebrow"><span class="dot"></span> Opening February 1, 2027 · <b id="days"></b></span>
+    <span class="eyebrow"><span class="dot"></span><span>Opening February 1, 2027 · <b id="days"></b></span></span>
     <h1>Your firm, <span class="grad">fully connected.</span></h1>
     <p class="lede">Calls. Texts. Emails. Court notices. Calendars. Billing. All in one place, from the first call to the closing letter. And nothing reaches a client until the attorney approves it.</p>
     <div class="cta">
@@ -520,7 +523,7 @@ footer a { color: var(--ink) }
       <h3>BizziLaw</h3>
       <p class="amt" id="amt"></p>
       <p class="promo-fine" id="promo-fine" hidden></p>
-      <ul><li><b>Free 7-day trial</b> starting February 1, 2027</li><li>The full platform for up to 3 users, set up for your firm</li><li>Front desk phone assistant included</li><li>Connected to your phones, files and calendar</li><li>Your contacts and open cases brought in</li><li>Desktop app for everyone at the firm</li><li>Ongoing management and support</li><li>Extra users $49 / month each</li></ul>
+      <ul><li><span><b>Free 7-day trial</b> starting February 1, 2027</span></li><li>The full platform for up to 3 users, set up for your firm</li><li>Front desk phone assistant included</li><li>Connected to your phones, files and calendar</li><li>Your contacts and open cases brought in</li><li>Desktop app for everyone at the firm</li><li>Ongoing management and support</li><li>Extra users $49 / month each</li></ul>
       <a class="btn primary" href="#reserve" data-open="reserve"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="14" height="13" rx="2"/><path d="M3 8h14M7 2.5v3M13 2.5v3"/></svg> Reserve your free trial</a>
       <p class="fine" style="text-align:center">No payment to reserve. We confirm by email before February 1.</p>
     </div>

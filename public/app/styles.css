@@ -290,3 +290,19 @@ input, select, textarea, .search input { border-radius: 10px !important; }
 .bzl-ic-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
 .bzl-ic-alt { margin-top: 12px; font-weight: 700; font-size: .9rem; color: #2350ff; }
 #bzl-install-card p.bzl-ic-note { font-size: .8rem; color: var(--mute); }
+/* ---- Fit on every phone, tablet and browser ---- */
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+img, video, svg, canvas { max-width: 100%; }
+.grid > * { min-width: 0; }
+.stat span, .stat .sub, .stat .go, .row, .kv dd, .kv dt, dd, .m, .who, .panel p, .panel li, td, th { overflow-wrap: anywhere; }
+.stat { grid-template-columns: minmax(0, 1fr); }
+.stat b { font-size: clamp(1.1rem, 1.9vw, 2rem) !important; overflow-wrap: normal; }
+@media (max-width: 960px) { .stat b { font-size: clamp(1rem, 4.6vw, 2rem) !important; } }
+@media (max-width: 340px) { .stat b { font-size: 1.35rem !important; } }
+.bar { grid-template-columns: minmax(0, 160px) minmax(40px, 1fr) max-content; }
+.bar > :last-child { white-space: nowrap; }
+@media (max-width: 960px) { .bar { grid-template-columns: minmax(0, 110px) minmax(40px, 1fr) max-content; } }
+@supports (container-type: inline-size) {
+  .grid > .stat { container-type: inline-size; }
+  .grid > .stat b { font-size: clamp(1rem, 13cqi, 2rem) !important; }
+}
