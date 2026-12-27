@@ -342,6 +342,7 @@ footer a { color: var(--ink) }
   .cta .btn { width: 100% }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto } *, *::before, *::after { animation: none !important; transition: none !important } }
+[hidden]{display:none!important}
 </style>
 </head>
 <body>
@@ -535,7 +536,7 @@ footer a { color: var(--ink) }
   <div class="faq">
     <details><summary>Do I need to sign up to try it?</summary><p>No. Open the live demo and use it as long as you like, in the browser or as the desktop app.</p></details>
     <details><summary>When can my firm start?</summary><p>BizziLaw opens on February 1, 2027. Reserve your trial now and your firm gets a free 7-day trial from that date. Until then, the live demo is open to everyone.</p></details>
-    <details><summary>What does BizziLaw cost?</summary><p>After the free 7-day trial, the introductory price is $499 a month (regularly $699), for up to 3 users with the Front desk phone assistant included. Extra users are $49 a month each. Reserving is free.</p></details>
+    <details><summary>What does BizziLaw cost?</summary><p>After the free 7-day trial, BizziLaw starts at $699 a month, for up to 3 users with the Front desk phone assistant included. Extra users are $49 a month each. Reserving is free.</p></details>
     <details><summary>Who on my team would use it?</summary><p>Everyone, each with their own view. The attorney approves, paralegals and assistants run intake, dates and files, finance handles invoices, bills and trust, and clients use the portal.</p></details>
     <details><summary>Does BizziLaw give legal advice or talk to clients on its own?</summary><p>No. It drafts, reminds and keeps records. The attorney approves what goes out and remains responsible for the firm's work and professional obligations.</p></details>
     <details><summary>Is there a desktop app?</summary><p>Yes. BizziLaw downloads through Google Chrome on Windows, Mac and Chromebook and opens in its own window. Before installing, you read and accept the <a href="disclosure.html">demo disclosure and license</a>. The live demo itself works in any browser.</p></details>
@@ -565,7 +566,7 @@ footer a { color: var(--ink) }
 var CONFIG = {
   price: "$699",        // list price; empty shows a "price to be set" marker
   priceNote: "/ month",
-  promo: { price: "$499", label: "Introductory price · save $200/mo", fine: "Free 7-day trial from February 1, 2027. Then $499 a month introductory price." }, // set promo: null to end the launch offer
+  promo: null, // set promo: null to end the launch offer
   launchDate: "2027-02-01", // BizziLaw opens; reservations get a free trial from this date
   trialDays: 7,
   reserveEndpoint: "https://hooks.zapier.com/hooks/catch/27563206/F8OeOYaZIoRGQFA1/",  // Zapier "BizziLaw Trial Reservations" hook: saves to Airtable + emails an alert; empty = prefilled email instead
@@ -702,11 +703,13 @@ var CONFIG = {
   var P = CONFIG.promo;
   $("#amt").innerHTML = !CONFIG.price ? '<span class="todo">Price to be set before launch</span>'
     : P ? '<s aria-label="Regular price ' + esc(CONFIG.price) + '">' + esc(CONFIG.price) + "</s>" + esc(P.price) + " <small>" + esc(CONFIG.priceNote) + "</small>"
-    : esc(CONFIG.price) + " <small>" + esc(CONFIG.priceNote) + "</small>";
+    : "<small>Starting at</small> " + esc(CONFIG.price) + " <small>" + esc(CONFIG.priceNote) + "</small>";
   if (P && CONFIG.price) {
     $("#promo").hidden = false; $("#promo").textContent = P.label;
     $("#promo-fine").hidden = false; $("#promo-fine").textContent = P.fine;
     $("#launch").innerHTML = '<div class="launch"><b>Opening February 1, 2027.</b> Free ' + CONFIG.trialDays + '-day trial, then ' + esc(P.price) + '/month introductory price.<a href="#reserve" data-open="reserve">Reserve your trial</a></div>';
+  } else if (CONFIG.price) {
+    $("#launch").innerHTML = '<div class="launch"><b>Opening February 1, 2027.</b> Free ' + CONFIG.trialDays + '-day trial, then starting at ' + esc(CONFIG.price) + ' a month.<a href="#reserve" data-open="reserve">Reserve your trial</a></div>';
   }
   var dl = Math.ceil((new Date(CONFIG.launchDate + "T00:00:00") - new Date()) / 864e5);
   $("#days").textContent = dl > 1 ? dl + " days to go" : dl === 1 ? "1 day to go" : "now open";
@@ -720,7 +723,7 @@ var CONFIG = {
   function openReserve() {
     var prior = null; try { prior = JSON.parse(localStorage.getItem(RKEY) || "null"); } catch (e) {}
     var body = prior ? doneView(prior.name) :
-      '<h3 id="mh">Reserve your free trial</h3><p>BizziLaw opens February 1, 2027. Reserve now and your firm starts with a free ' + CONFIG.trialDays + '-day trial, then $499 a month. No payment to reserve.</p>' +
+      '<h3 id="mh">Reserve your free trial</h3><p>BizziLaw opens February 1, 2027. Reserve now and your firm starts with a free ' + CONFIG.trialDays + '-day trial, then plans starting at $699 a month. No payment to reserve.</p>' +
       '<form class="form" id="rf" novalidate>' +
       '<div class="two"><label>Full name<input name="name" autocomplete="name" required></label><label>Firm<input name="firm" autocomplete="organization" required></label></div>' +
       '<div class="two"><label>Work email<input name="email" type="email" autocomplete="email" required></label><label>Phone (optional)<input name="phone" type="tel" autocomplete="tel"></label></div>' +
